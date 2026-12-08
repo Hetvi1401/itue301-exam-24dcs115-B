@@ -131,7 +131,7 @@ Record 3 `MISS` (first request / after `PATCH /api/v1/doctors/:id` invalidation)
 | 1           | 84                  | 4                  |
 | 2           |10                   | 5                  |
 | 3           | 12                  | 3                  |
-| **Average** | **_Avg MISS ms_** | **_Avg HIT ms_** |
+| **Average** | 35.33 |4 |
 
 **Interpretation:** `X-Cache: HIT` responses are significantly faster than `X-Cache: MISS` because they are served directly from in-memory `node-cache` without incurring a MongoDB query round-trip.
 
