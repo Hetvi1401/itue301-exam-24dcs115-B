@@ -5,6 +5,8 @@ const cors = require('cors');
 const connectDB = require('./config/db');
 const requestLogger = require('./middleware/requestLogger');
 const { notFoundHandler, errorHandler } = require('./middleware/errorHandler');
+const authRoutes = require('./routes/authRoutes');
+const doctorRoutes = require('./routes/doctorRoutes');
 
 const app = express();
 
@@ -15,6 +17,9 @@ app.use(requestLogger);
 app.get('/api/v1/health', (_req, res) => {
   res.json({ success: true, message: 'MediSlot API is running' });
 });
+
+app.use('/api/v1/auth', authRoutes);
+app.use('/api/v1/doctors', doctorRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);
