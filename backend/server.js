@@ -1,42 +1,28 @@
-const express = require("express");
-const mongoose = require("mongoose");
-const cors = require("cors");
+require('dotenv').config();
+const express = require('express');
+const cors = require('cors');
+const requestLogger = require('./middleware/requestLogger');
+const { notFoundHandler, errorHandler } = require('./middleware/errorHandler');
 
 const app = express();
 
 app.use(cors());
 app.use(express.json());
+app.use(requestLogger);
 
-// MongoDB connection
-mongoose.connect("mongodb://127.0.0.1:27017/awdf_test")
-    .then(() => console.log("MongoDB connected successfully"))
-    .catch(err => console.log(err));
-
-// Schema and model
-const studentSchema = new mongoose.Schema({
-    name: String,
-    marks: Number
+app.get('/api/v1/health', (_req, res) => {
+  res.json({ success: true, message: 'MediSlot API is running' });
 });
 
-const Student = mongoose.model("Student", studentSchema);
+app.use(notFoundHandler);
+app.use(errorHandler);
 
-// Test API
-app.get("/", (req, res) => {
-    res.json({ message: "Backend working successfully" });
-});
+const PORT = process.env.PORT || 5000;
 
-// Insert student
-app.post("/students", async (req, res) => {
-    const student = await Student.create(req.body);
-    res.status(201).json(student);
-});
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`MediSlot server running on port ${PORT}`);
+  });
+}
 
-// Display students
-app.get("/students", async (req, res) => {
-    const students = await Student.find();
-    res.json(students);
-});
-
-app.listen(5000, () => {
-    console.log("Server running on port 5000");
-});
+module.exports = app;
