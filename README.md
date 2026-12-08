@@ -110,7 +110,7 @@ The API server starts on `http://localhost:5000` with base prefix `/api/v1`.
 | Build Stage | Main JS Bundle | Main Bundle Size | Lazy Chunk (`DoctorPanel`) |
 |---|---|---|---|
 | **Before Lazy Loading** | `dist/assets/index-CMmkKL_R.js` | `313.23 kB` (`101.00 kB` gzip) | None (bundled into main chunk) |
-| **After Lazy Loading** | `dist/assets/index-Cq7eK0U_.js` | `314.26 kB` (`101.57 kB` gzip) | `dist/assets/DoctorPanel-CarRF73W.js` — `0.97 kB` (`0.47 kB` gzip) |
+| **After Lazy Loading** | `dist/assets/index-B84Q5A7H.js` | `316.14 kB` (`102.00 kB` gzip) | `dist/assets/DoctorPanel-DLDko0_H.js` — `0.97 kB` (`0.47 kB` gzip) |
 
 `DoctorPanel` is split into its own chunk via `React.lazy` + `Suspense` and is downloaded only when a doctor navigates to `/doctor`.
 

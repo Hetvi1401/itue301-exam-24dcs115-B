@@ -1,9 +1,9 @@
 const STATUS_COLORS = {
-  booked: { background: '#dbeafe', color: '#1d4ed8', border: '#93c5fd' },
-  'checked-in': { background: '#ccfbf1', color: '#0f766e', border: '#5eead4' },
-  'in-consultation': { background: '#ffedd5', color: '#c2410c', border: '#fdba74' },
-  completed: { background: '#dcfce7', color: '#15803d', border: '#86efac' },
-  cancelled: { background: '#f3f4f6', color: '#4b5563', border: '#d1d5db' },
+  booked: { background: '#dbeafe', color: '#1d4ed8', border: '#93c5fd', accent: '#2563eb' },
+  'checked-in': { background: '#ccfbf1', color: '#0f766e', border: '#5eead4', accent: '#0d9488' },
+  'in-consultation': { background: '#ffedd5', color: '#c2410c', border: '#fdba74', accent: '#ea580c' },
+  completed: { background: '#dcfce7', color: '#15803d', border: '#86efac', accent: '#16a34a' },
+  cancelled: { background: '#f3f4f6', color: '#4b5563', border: '#d1d5db', accent: '#9ca3af' },
 };
 
 const formatDateDDMMYYYY = (dateValue) => {
@@ -29,7 +29,10 @@ export default function AppointmentCard({
   const badgeStyle = STATUS_COLORS[status] || STATUS_COLORS.cancelled;
 
   return (
-    <article className="appointment-card">
+    <article
+      className="appointment-card"
+      style={{ borderLeftColor: badgeStyle.accent }}
+    >
       <div className="card-header">
         <div>
           <span className="appt-no">{appointmentNo}</span>

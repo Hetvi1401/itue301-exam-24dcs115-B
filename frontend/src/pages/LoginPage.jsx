@@ -47,13 +47,39 @@ export default function LoginPage() {
   };
 
   return (
-    <section className="auth-wrapper">
+    <section className="auth-split">
+      <aside className="auth-showcase">
+        <div>
+          <span className="showcase-eyebrow">MediSlot Multi-Speciality Clinic</span>
+          <h2>Calm, clash-free clinic scheduling.</h2>
+          <p>
+            Reserve in-person or video consultations with real-time slot
+            verification and instant booking confirmation.
+          </p>
+        </div>
+
+        <div className="showcase-highlights">
+          <div className="highlight-item">
+            <span>Morning Clinic Hours</span>
+            <strong>09:00 – 12:30</strong>
+          </div>
+          <div className="highlight-item">
+            <span>Video Consultation Savings</span>
+            <strong>20% Off Fee</strong>
+          </div>
+          <div className="highlight-item">
+            <span>Live Queue Tracking</span>
+            <strong>Booked → Completed</strong>
+          </div>
+        </div>
+      </aside>
+
       <div className="panel auth-card">
-        <h1>{isRegister ? 'Patient Registration' : 'MediSlot Sign In'}</h1>
+        <h1>{isRegister ? 'Patient Registration' : 'Welcome Back'}</h1>
         <p className="subtitle">
           {isRegister
             ? 'Create a patient account to book clinic or video consultations.'
-            : 'Access your appointments or doctor consultation panel.'}
+            : 'Sign in to manage your appointments or doctor workspace.'}
         </p>
 
         {error && <div className="alert alert-error">{error}</div>}

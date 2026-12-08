@@ -96,11 +96,11 @@ export default function BookAppointmentPage() {
   };
 
   return (
-    <section className="page-container">
-      <div className="panel form-panel">
+    <section className="booking-layout">
+      <div className="panel">
         <h1>Book an Appointment</h1>
         <p className="subtitle">
-          Select a doctor, date, time slot, and visit type. Video visits receive a 20% discount.
+          Choose your specialist, preferred slot, and consultation mode.
         </p>
 
         {loadingDoctors ? (
@@ -173,10 +173,6 @@ export default function BookAppointmentPage() {
               </select>
             </label>
 
-            <div className="fee-banner">
-              <span>Payable fee: ₹{payableFee}</span>
-            </div>
-
             <button
               type="submit"
               className="btn-primary"
@@ -187,6 +183,36 @@ export default function BookAppointmentPage() {
           </form>
         )}
       </div>
+
+      <aside className="summary-card">
+        <h2>Visit Summary</h2>
+        <p className="muted">Live consultation estimate before confirmation</p>
+
+        <div className="summary-rows">
+          <div className="summary-row">
+            <span>Specialist</span>
+            <strong>{selectedDoctor ? selectedDoctor.name : '—'}</strong>
+          </div>
+          <div className="summary-row">
+            <span>Department</span>
+            <strong>{selectedDoctor ? selectedDoctor.specialization : '—'}</strong>
+          </div>
+          <div className="summary-row">
+            <span>Date &amp; Slot</span>
+            <strong>
+              {date} · {timeSlot}
+            </strong>
+          </div>
+          <div className="summary-row">
+            <span>Visit Type</span>
+            <strong>{visitType === 'video' ? 'Video (20% off)' : 'In-Person'}</strong>
+          </div>
+        </div>
+
+        <div className="fee-banner">
+          <span>Payable fee: ₹{payableFee}</span>
+        </div>
+      </aside>
     </section>
   );
 }

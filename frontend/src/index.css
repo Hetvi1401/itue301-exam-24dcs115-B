@@ -1,8 +1,19 @@
 :root {
-  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --bg-canvas: #f6f3ee;
+  --bg-surface: #fffdf9;
+  --bg-muted: #efe9e0;
+  --border-warm: #e4ddd3;
+  --ink-primary: #1e2421;
+  --ink-secondary: #5c6660;
+  --accent-pine: #145346;
+  --accent-pine-hover: #0e3d33;
+  --accent-terracotta: #c25e3a;
+  --accent-soft: #e6f0ed;
+
+  font-family: 'DM Sans', 'Segoe UI', system-ui, sans-serif;
   line-height: 1.5;
-  color: #0f172a;
-  background-color: #f8fafc;
+  color: var(--ink-primary);
+  background-color: var(--bg-canvas);
 }
 
 * {
@@ -12,4 +23,15 @@
 body {
   margin: 0;
   min-height: 100vh;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(20, 83, 70, 0.06), transparent 36%),
+    radial-gradient(circle at 88% 18%, rgba(194, 94, 58, 0.06), transparent 32%),
+    var(--bg-canvas);
+}
+
+h1,
+h2,
+h3,
+.brand {
+  font-family: 'Fraunces', Georgia, serif;
 }
